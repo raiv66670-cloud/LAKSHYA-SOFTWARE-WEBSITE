@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LAKSHYA SOFTWARE — independent game development. Explore our games and creative projects.">
+  <meta name="theme-color" content="#071a3d">
+  <title>LAKSHYA SOFTWARE | Game Development</title>
+  <style>
+    :root {
+      --navy: #061735;
+      --navy2: #0a2450;
+      --blue: #1769e0;
+      --cyan: #54c8ff;
+      --ink: #10213d;
+      --muted: #60718d;
+      --pale: #eef5ff;
+      --white: #fff;
+      --line: #dce7f7;
+      --shadow: 0 18px 50px rgba(4, 25, 62, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink);
+      background: #fff; line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; background: rgba(6,23,53,.96);
+      backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .nav { min-height: 72px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:11px; color:#fff; font-weight:800; letter-spacing:1.2px; }
+    .logo {
+      width:40px; height:40px; display:grid; place-items:center; border-radius:12px;
+      background: linear-gradient(135deg,var(--blue),var(--cyan)); color:#fff; font-size:17px;
+      box-shadow: 0 7px 20px rgba(23,105,224,.35);
+    }
+    .brand small { display:block; color:#9db9e6; font-size:9px; letter-spacing:3px; margin-top:-3px; }
+    nav { display:flex; gap:25px; color:#dbe8ff; font-size:14px; }
+    nav a:hover { color:var(--cyan); }
+    .menu { display:none; background:none; border:1px solid #45628d; color:white; padding:8px 11px; border-radius:8px; font-size:20px; }
+    .hero {
+      color:#fff; overflow:hidden; position:relative;
+      background: radial-gradient(circle at 82% 35%, rgba(42,139,255,.38), transparent 28%),
+                  radial-gradient(circle at 15% 90%, rgba(30,105,220,.25), transparent 32%),
+                  linear-gradient(130deg,var(--navy),#0b2d65 70%,#0b3976);
+    }
+    .hero:after {
+      content:""; position:absolute; width:420px; height:420px; right:-130px; bottom:-240px;
+      border:1px solid rgba(113,194,255,.25); border-radius:50%;
+      box-shadow:0 0 0 35px rgba(113,194,255,.04),0 0 0 75px rgba(113,194,255,.035);
+    }
+    .hero-inner { min-height:540px; display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:35px; padding:75px 0; position:relative; z-index:1; }
+    .eyebrow { color:#80d8ff; text-transform:uppercase; letter-spacing:3px; font-size:12px; font-weight:700; }
+    h1 { font-size:clamp(42px,6vw,70px); line-height:1.04; margin:16px 0 20px; letter-spacing:-2px; }
+    h1 span { color:#69caff; }
+    .hero p { color:#d1e1fa; max-width:570px; font-size:17px; }
+    .actions { display:flex; gap:13px; flex-wrap:wrap; margin-top:30px; }
+    .btn { display:inline-block; padding:13px 21px; border-radius:10px; font-weight:700; font-size:14px; transition:.2s; }
+    .btn-primary { background:linear-gradient(135deg,#2582ff,#39b9f4); color:#fff; box-shadow:0 10px 24px rgba(24,120,235,.3); }
+    .btn-primary:hover { transform:translateY(-2px); }
+    .btn-outline { border:1px solid rgba(255,255,255,.4); color:#fff; }
+    .hero-art { min-height:320px; display:grid; place-items:center; position:relative; }
+    .console {
+      width:min(360px,100%); aspect-ratio:1/1; border:1px solid rgba(140,205,255,.35);
+      border-radius:38px; transform:rotate(-7deg);
+      background:linear-gradient(145deg,rgba(44,128,235,.28),rgba(4,21,51,.45));
+      box-shadow:0 30px 80px rgba(0,0,0,.25),inset 0 0 60px rgba(75,171,255,.12);
+      display:grid; place-items:center; position:relative;
+    }
+    .console:before,.console:after { content:""; position:absolute; border:1px solid rgba(111,198,255,.3); border-radius:50%; }
+    .console:before { width:75%; height:75%; }
+    .console:after { width:55%; height:55%; }
+    .controller { font-size:112px; filter:drop-shadow(0 12px 20px rgba(0,0,0,.35)); transform:rotate(7deg); z-index:1; }
+    .float-tag { position:absolute; background:#fff; color:#12305d; padding:10px 14px; border-radius:10px; font-size:12px; font-weight:800; box-shadow:var(--shadow); }
+    .tag-one { top:35px; right:-5px; } .tag-two { bottom:40px; left:-10px; }
+    section { padding:82px 0; }
+    .section-head { max-width:650px; margin-bottom:38px; }
+    .kicker { color:var(--blue); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:2.5px; }
+    h2 { color:var(--navy); font-size:clamp(30px,4vw,42px); line-height:1.15; margin:10px 0 14px; letter-spacing:-1px; }
+    .section-head p { color:var(--muted); margin:0; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; }
+    .about-panel { background:linear-gradient(145deg,#eaf3ff,#f8fbff); border:1px solid var(--line); border-radius:22px; padding:34px; }
+    .about-panel strong { color:var(--blue); font-size:38px; display:block; line-height:1.2; }
+    .about-panel span { color:var(--muted); font-size:14px; }
+    .about-copy p { color:var(--muted); }
+    .services { background:var(--pale); }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card { background:#fff; padding:26px; border-radius:17px; border:1px solid var(--line); box-shadow:0 8px 24px rgba(16,54,105,.04); }
+    .card-icon { width:48px; height:48px; border-radius:14px; display:grid; place-items:center; background:#e6f1ff; font-size:23px; margin-bottom:17px; }
+    .card h3 { margin:0 0 8px; color:var(--navy); font-size:18px; }
+    .card p { color:var(--muted); font-size:14px; margin:0; }
+    .projects-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+    .project { min-height:210px; padding:27px; border-radius:18px; color:#fff; background:linear-gradient(135deg,#0a2450,#1769c9); position:relative; overflow:hidden; }
+    .project:nth-child(2) { background:linear-gradient(135deg,#102d5c,#247fc4); }
+    .project:after { content:""; position:absolute; width:190px; height:190px; border:1px solid rgba(255,255,255,.18); border-radius:50%; right:-55px; bottom:-105px; box-shadow:0 0 0 25px rgba(255,255,255,.04),0 0 0 55px rgba(255,255,255,.03); }
+    .project small { color:#9bdcff; font-weight:700; letter-spacing:2px; text-transform:uppercase; }
+    .project h3 { font-size:25px; margin:12px 0 8px; }
+    .project p { max-width:390px; color:#d6e8ff; font-size:14px; }
+    .project .status { display:inline-block; border:1px solid rgba(255,255,255,.3); border-radius:30px; padding:5px 10px; font-size:11px; }
+    .contact { background:var(--navy); color:#fff; }
+    .contact h2 { color:#fff; }
+    .contact p { color:#c3d5f1; max-width:650px; }
+    .contact-inner { display:flex; justify-content:space-between; align-items:center; gap:30px; }
+    footer { background:#041128; color:#9db1d2; padding:24px 0; font-size:13px; }
+    .footer-inner { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+    @media(max-width:760px) {
+      .menu { display:block; }
+      nav { display:none; position:absolute; left:0; right:0; top:72px; padding:18px 22px 22px; background:#061735; flex-direction:column; gap:17px; border-bottom:1px solid #29446d; }
+      nav.open { display:flex; }
+      .hero-inner { grid-template-columns:1fr; padding:65px 0 55px; }
+      .hero-art { min-height:270px; }
+      .console { width:260px; border-radius:28px; }
+      .controller { font-size:85px; }
+      .tag-one { right:0; } .tag-two { left:0; }
+      .about-grid,.cards,.projects-grid { grid-template-columns:1fr; }
+      section { padding:62px 0; }
+      .contact-inner { align-items:flex-start; flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="LAKSHYA SOFTWARE home">
+        <span class="logo">LS</span>
+        <span>LAKSHYA SOFTWARE<small>GAME DEVELOPMENT</small></span>
+      </a>
+      <button class="menu" aria-label="Open menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+      <nav>
+        <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#games">Our Games</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-inner">
+        <div>
+          <div class="eyebrow">Independent game development</div>
+          <h1>We create games.<br><span>We create worlds.</span></h1>
+          <p>Welcome to LAKSHYA SOFTWARE — a creative game development brand focused on building fun, memorable gaming experiences.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#games">Explore Our Games</a>
+            <a class="btn btn-outline" href="#about">About Us</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Gaming illustration">
+          <div class="console"><div class="controller">🎮</div></div>
+          <div class="float-tag tag-one">IDEAS INTO GAMES</div>
+          <div class="float-tag tag-two">MADE WITH CREATIVITY</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <div class="about-copy">
+          <div class="kicker">Who we are</div>
+          <h2>About LAKSHYA SOFTWARE</h2>
+          <p>LAKSHYA SOFTWARE is an independent game development brand with a passion for interactive entertainment. We aim to turn creative ideas into enjoyable games for players.</p>
+          <p>Our focus is on learning, experimenting, and creating original gaming experiences.</p>
+        </div>
+        <div class="about-panel">
+          <strong>Imagine.<br>Create.<br>Play.</strong>
+          <span>Our approach to game development</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">What we do</div>
+          <h2>Game development</h2>
+          <p>From the first idea to a playable experience, game creation brings art, design, and technology together.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="card-icon">🕹️</div><h3>Game Design</h3><p>Planning game concepts, gameplay ideas, levels, and player experiences.</p></article>
+          <article class="card"><div class="card-icon">💻</div><h3>Game Development</h3><p>Building interactive games and bringing ideas to life with development tools.</p></article>
+          <article class="card"><div class="card-icon">✨</div><h3>Creative Experiences</h3><p>Exploring original worlds, characters, challenges, and fun gameplay.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="games">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Our work</div>
+          <h2>Our Games & Projects</h2>
+          <p>A place to showcase games created under the LAKSHYA SOFTWARE name.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project"><small>Featured project</small><h3>Criss Cross Bird</h3><p>An arcade-style game project. More details and a play link can be added here when ready.</p><span class="status">Project showcase</span></article>
+          <article class="project"><small>In development</small><h3>New Worlds Coming Soon</h3><p>We are exploring new game ideas. Check back for future project updates.</p><span class="status">Coming soon</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-inner">
+        <div>
+          <div class="kicker">Get in touch</div>
+          <h2>Let's talk games.</h2>
+          <p>Want to know more about LAKSHYA SOFTWARE or our projects? Contact details will be added here.</p>
+        </div>
+        <a class="btn btn-primary" href="#home">Back to Top ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> LAKSHYA SOFTWARE. All rights reserved.</span>
+      <span>Independent Game Development</span>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
